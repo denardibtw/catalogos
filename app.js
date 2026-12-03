@@ -50,7 +50,7 @@ function el(tag, attrs = {}, children = []) {
 /* ---------- Cards ---------- */
 function renderCards() {
   const cards = CATALOGS.map((c, i) => {
-    const cover = el('div', { class: 'cover', style: { '--capa': c.cores.capa } }, [
+    const cover = el('div', { class: 'cover', style: { '--capa': c.cores.capa, '--page-ratio': ratio(c) } }, [
       el('img', { class: 'cover-page cover-page--back', src: asset(c, 'capa-tras.jpg'), alt: '', width: 210, height: 297, loading: 'lazy', decoding: 'async' }),
       el('img', { class: 'cover-page cover-page--front', src: asset(c, 'capa-frente.jpg'), alt: '', width: 210, height: 297, loading: i < 3 ? 'eager' : 'lazy', decoding: 'async' }),
       el('span', { class: 'project-type', 'aria-hidden': 'true', text: c.formato }),
@@ -72,12 +72,15 @@ function renderCards() {
   grid.replaceChildren(...cards);
 }
 
+// Proporção da página (largura / altura). Padrão A4; use "proporcao": "9 / 16" para telas de story.
+const ratio = c => c.proporcao || '210 / 297';
+
 /* ---------- Faixa de capas do topo ---------- */
 function renderShelf() {
   const shelf = document.getElementById('shelf');
   if (!shelf || !CATALOGS.length) return;
   const item = (c, copy) => {
-    const b = el('button', { type: 'button', class: 'shelf-item', 'aria-label': 'Abrir ' + c.nome }, [
+    const b = el('button', { type: 'button', class: 'shelf-item', 'aria-label': 'Abrir ' + c.nome, style: { '--page-ratio': ratio(c) } }, [
       el('img', { src: asset(c, 'capa-frente.jpg'), alt: '', width: 210, height: 297, loading: 'lazy', decoding: 'async' }),
     ]);
     if (copy) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
@@ -127,6 +130,8 @@ function openCatalog(id, startPage = 0, trigger = null) {
   zoomSelect.value = 'fit';
   openingElement = trigger || document.activeElement;
   modal.style.setProperty('--reader-accent', c.cores.destaque);
+  modal.style.setProperty('--page-ratio', ratio(c));
+  modal.querySelector('.pdf-format').textContent = c.formato + ' · Deslize ou use as setas';
   modal.dataset.catalog = c.id;
   document.getElementById('modalCategory').textContent = c.nicho + ' · ' + c.formato;
   document.getElementById('modalTitle').textContent = c.titulo;
@@ -189,7 +194,8 @@ function updateZoom() {
   const availableWidth = Math.max(80, pageContent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 2);
   const availableHeight = Math.max(80, pageContent.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 2);
   let width;
-  if (zoomSelect.value === 'fit') width = Math.min(availableWidth, availableHeight * 210 / 297);
+  const [rw, rh] = ratio(active).split('/').map(Number);
+  if (zoomSelect.value === 'fit') width = Math.min(availableWidth, availableHeight * rw / rh);
   else if (zoomSelect.value === 'width') width = availableWidth;
   else width = (210 / 25.4 * 96) * Number(zoomSelect.value);
   pageFigure.style.width = Math.floor(width) + 'px';

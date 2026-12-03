@@ -533,5 +533,43 @@ window.CATALOGOS = [
         "texto": "Zeca's\nHAMBURGUERIA & PIZZARIA\nOS MAIS\nPedidos\n51Zeca's smash duploR$ 32,90\nDois smash de 90 g, cheddar duplo, cebola, picles e molho da casa no brioche.\n52Bacon loverR$ 38,90\nBlend 160 g, cheddar, bacon crocante, cebola caramelizada e maionese defumada.\nCombo: + batata frita 120 g e refri lata por + R$ 15,90\nArtesanais\nPão brioche na manteiga e blend de carne bovina de 160 g.\n53ClassicR$ 29,90\nBlend 160 g, queijo prato, alface, tomate e maionese da casa.\n54Cheddar meltR$ 34,90\nBlend 160 g, cheddar cremoso e cebola crispy.\n55CostelaR$ 39,90\nBlend de costela 160 g, queijo coalho e barbecue.\n56Frango crispyR$ 30,90\nFilé empanado, alface, tomate e maionese verde.\n57SaladaR$ 31,90\nBlend 160 g, mussarela, alface, tomate e cebola roxa.\n58KidsR$ 24,90\nBlend 90 g, mussarela e ketchup. Vem com batata pequena.\nSmash\nSmash simplesR$ 22,90\nSmash duploR$ 29,90\nSmash triploR$ 36,90\nAdicionais\nBaconR$ 5,00\nCheddarR$ 4,00\nOvoR$ 3,00\nBlend extra 160 gR$ 9,00\nCatupiryR$ 4,00\nBebidas\nRefri lataR$ 6,50\nRefri 2 LR$ 15,00\nSuco natural 500 mlR$ 10,00\nÁguaR$ 4,00\nWHATSAPP\n(16) 99999-0274\nHORÁRIO\nTer a dom, 18h às 23h30\nENTREGA\nTaxa a partir de R$ 5,00\nou retire no balcão\nPAGAMENTO\nPix, cartão e dinheiro\n@zecaslanches\nMarca fictícia criada para portfólio. Valores e imagens ilustrativos."
       }
     ]
+  },
+  {
+    "id": "canela",
+    "nome": "Canela Confeitaria",
+    "titulo": "Canela | Cardápio de Natal",
+    "nicho": "Confeitaria",
+    "grupo": "Gastronomia",
+    "formato": "Stories 9:16 · PDF",
+    "descricao": "Cardápio de Natal em telas de story: bolos por aro, panetones, docinhos por cento, caixas de presente e como encomendar.",
+    "acao": "Explorar cardápio",
+    "cores": {
+      "capa": "radial-gradient(ellipse at 50% 65%, #2c4a37, #16281d 60%, #0d1711)",
+      "destaque": "#d8b26a"
+    },
+    "proporcao": "9 / 16",
+    "pdf": "Canela_Confeitaria_Cardapio_de_Natal.pdf",
+    "paginas": [
+      {
+        "imagem": "pagina-01.webp",
+        "texto": "ENCOMENDAS DE NATAL · 2026\nCanela\nCONFEITARIA ARTESANAL\nCardápio de Natal\nENCOMENDAS até 20/12\nrole para ver o cardápio"
+      },
+      {
+        "imagem": "pagina-02.webp",
+        "texto": "01 Bolos de Natal\npor tamanho, para toda a família\nSABORES\nNozes e doce de leite — massa amanteigada, figos\nFrutas vermelhas — creme de baunilha\nChocolate belga — ganache e cereja\nAbacaxi com coco — o clássico da ceia\nESCOLHA O TAMANHO\nAro 15 · 10 a 12 fatias · R$ 139,90\nAro 20 · 20 a 25 fatias · R$ 199,90\nAro 25 · 35 a 40 fatias · R$ 289,90\nMassa amanteigada ou de chocolate · decoração natalina inclusa\nFrutas vermelhas: + R$ 20,00 · Topo personalizado: + R$ 25,00"
+      },
+      {
+        "imagem": "pagina-03.webp",
+        "texto": "02 Panetones & Chocotones\nmassa de fermentação natural\nPanetone de frutas · 750 g · frutas cristalizadas · R$ 59,90\nChocotone trufado · 750 g · recheio de brigadeiro · R$ 79,90\nChocotone pistache · 750 g · creme de pistache · R$ 99,90\nMini chocotone · 100 g · caixa com 6: R$ 84,90 · R$ 14,90\nProntos para presentear — caixa kraft com laço de cetim, sem custo extra\nCOMBO DA CEIA\nChocotone trufado 750 g + 25 brigadeiros gourmet\nde R$ 119,90 por R$ 99,90\nválido para encomendas até 15/12"
+      },
+      {
+        "imagem": "pagina-04.webp",
+        "texto": "03 Docinhos de Natal\nvendidos por cento\nBrigadeiro gourmet · R$ 160,00 o cento\nBeijinho com cravo · R$ 150,00 o cento\nBrigadeiro de pistache · R$ 210,00 o cento\nTrufa de frutas vermelhas · R$ 190,00 o cento\nBombom de cereja · R$ 180,00 o cento\nMínimo de 25 unidades por sabor · forminhas vermelhas ou douradas\n04 Caixas de Presente\nbiscoitos decorados à mão\nCaixa P · 6 biscoitos decorados · R$ 39,90\nCaixa M · 12 biscoitos + 4 bombons · R$ 74,90\nCaixa G · 20 biscoitos + 8 bombons · R$ 129,90\nCartão com a sua mensagem incluso"
+      },
+      {
+        "imagem": "pagina-05.webp",
+        "texto": "05 Sobremesas\npara a ceia e o almoço de Natal\nPavê de chocolate · travessa de 1,5 kg · serve 10 · R$ 94,90\nTorta holandesa · 22 cm · 12 fatias · R$ 109,90\nCOMO ENCOMENDAR\nEncomendas até 20/12\nRetirada de 21 a 24/12, das 9h às 18h\nEntrega em Ribeirão Preto: a partir de R$ 12,00\nPix, cartão de crédito e débito\nSinal de 50% para confirmar o pedido\n(16) 99000-0000\n@canela.confeitaria\nJardim Sumaré · Ribeirão Preto/SP\nMarca fictícia criada para portfólio. Valores e imagens ilustrativos."
+      }
+    ]
   }
 ];
