@@ -53,7 +53,6 @@ function renderCards() {
     const cover = el('div', { class: 'cover', style: { '--capa': c.cores.capa } }, [
       el('img', { class: 'cover-page cover-page--back', src: asset(c, 'capa-tras.jpg'), alt: '', width: 210, height: 297, loading: 'lazy', decoding: 'async' }),
       el('img', { class: 'cover-page cover-page--front', src: asset(c, 'capa-frente.jpg'), alt: '', width: 210, height: 297, loading: i < 3 ? 'eager' : 'lazy', decoding: 'async' }),
-      el('span', { class: 'project-number', 'aria-hidden': 'true', text: pad(i + 1) }),
       el('span', { class: 'project-type', 'aria-hidden': 'true', text: c.formato }),
     ]);
     const body = el('div', { class: 'card-body' }, [
@@ -71,6 +70,22 @@ function renderCards() {
     return el('article', { class: 'catalog-card', 'data-grupo': c.grupo }, [cover, body, el('div', { class: 'card-bottom' }, [trigger])]);
   });
   grid.replaceChildren(...cards);
+}
+
+/* ---------- Faixa de capas do topo ---------- */
+function renderShelf() {
+  const shelf = document.getElementById('shelf');
+  if (!shelf || !CATALOGS.length) return;
+  const item = (c, copy) => {
+    const b = el('button', { type: 'button', class: 'shelf-item', 'aria-label': 'Abrir ' + c.nome }, [
+      el('img', { src: asset(c, 'capa-frente.jpg'), alt: '', width: 210, height: 297, loading: 'lazy', decoding: 'async' }),
+    ]);
+    if (copy) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+    b.addEventListener('click', () => openCatalog(c.id, 0, b));
+    return b;
+  };
+  // Segunda cópia só para o loop ficar contínuo.
+  shelf.replaceChildren(el('div', { class: 'shelf-track' }, [...CATALOGS.map(c => item(c)), ...CATALOGS.map(c => item(c, true))]));
 }
 
 /* ---------- Filtros ---------- */
@@ -100,7 +115,7 @@ function applyFilter(value) {
 
 function updateCount(n, group) {
   countEl.innerHTML = '';
-  countEl.append(el('span', { text: plural(n, 'projeto', 'projetos') }), group ? group : 'Portfólio');
+  countEl.append(el('span', { text: plural(n, 'projeto', 'projetos') }), group || '');
 }
 
 /* ---------- Leitor ---------- */
@@ -255,6 +270,7 @@ modal.addEventListener('pointerdown', e => { pointerStartedOutside = isOutside(e
 modal.addEventListener('click', e => { if (pointerStartedOutside && isOutside(e)) closeCatalog(); pointerStartedOutside = false; });
 window.addEventListener('hashchange', () => { if (!openFromHash() && modal.open && !location.hash) closeCatalog(); });
 
+renderShelf();
 renderCards();
 renderFilters();
 openFromHash();

@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -59,18 +59,38 @@
     .contact-link:hover { border-color: var(--accent); background: #b5a4ff0c; }
     .arrow { width: 18px; height: 18px; flex-shrink: 0; }
     main { flex: 1; padding-bottom: clamp(64px, 7vw, 104px); }
-    .intro { padding-block: clamp(56px, 6.7vw, 96px) clamp(42px, 4.5vw, 64px); display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 48px; }
+    .intro { padding-block: clamp(56px, 6.7vw, 104px) clamp(20px, 2.5vw, 36px); display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 48px; }
     .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 10px; line-height: 1.4; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
     .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-    h1 { font-size: clamp(36px, 4.1vw, 60px); line-height: 1.09; letter-spacing: -.055em; font-weight: 500; }
-    h1 span { color: #898693; }
-    .intro-copy { max-width: 320px; margin-left: auto; padding-bottom: 3px; }
-    .intro-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    h1 { font-size: clamp(40px, 5vw, 76px); line-height: 1.02; letter-spacing: -.04em; font-weight: 500; text-wrap: balance; }
+    h1 em, .closing h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: #d4ccff; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background .2s, border-color .2s, transform .2s; }
+    .btn .arrow { width: 16px; height: 16px; }
+    .btn-primary { background: var(--accent); color: #1a1426; }
+    .btn-primary:hover { background: #c8bbff; }
+    .btn-ghost { border: 1px solid #3a3746; color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); background: #b5a4ff0c; }
+    .shelf { position: relative; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; padding-block: 22px clamp(48px, 6vw, 80px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .shelf-track { display: flex; gap: clamp(16px, 2vw, 26px); width: max-content; padding-inline: 13px; animation: shelf 110s linear infinite; }
+    .shelf:hover .shelf-track, .shelf:focus-within .shelf-track { animation-play-state: paused; }
+    .shelf-item { flex: none; height: clamp(210px, 23vw, 330px); aspect-ratio: 210 / 297; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: #1b1b21; cursor: pointer; box-shadow: 0 22px 44px #000a, 0 0 0 1px #ffffff12; transform: rotate(-2deg); transition: transform .6s cubic-bezier(.16, 1, .3, 1), box-shadow .6s; }
+    .shelf-item:nth-child(even) { transform: rotate(2deg) translateY(16px); }
+    .shelf-item:hover, .shelf-item:focus-visible { transform: rotate(0) translateY(-10px); box-shadow: 0 30px 60px #000c, 0 0 0 1px var(--accent); }
+    .shelf-item:focus-visible { outline: none; }
+    .shelf-item img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes shelf { to { transform: translateX(-50%); } }
+    .closing { margin-top: clamp(72px, 9vw, 128px); padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 72px); display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 32px 48px; border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(120% 140% at 100% 0, #b5a4ff1c, transparent 55%), var(--surface); }
+    .closing h2 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -.04em; font-weight: 500; text-wrap: balance; }
+    .closing p { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 36ch; }
+    .closing .hero-actions { margin-top: 22px; }
+    .intro-copy { max-width: 380px; margin-left: auto; padding-bottom: 3px; }
+    .intro-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: pretty; }
     .intro-note { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 11px; color: #d2cddd; }
     .intro-note svg { width: 15px; height: 15px; color: var(--accent); }
     .section-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 23px; margin-bottom: 26px; }
     .section-bar h2 { font-size: 12px; font-weight: 500; }
-    .section-count { font-size: 11px; color: #8e8b9a; font-variant-numeric: tabular-nums; }
+    .section-count { font-size: 12px; color: #8e8b9a; font-variant-numeric: tabular-nums; }
     .section-count span { color: #d9d4e6; margin-right: 7px; }
     .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .catalog-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, transform .2s; }
@@ -82,21 +102,21 @@
     .project-number { position: absolute; top: 13px; left: 14px; font-size: 10px; font-variant-numeric: tabular-nums; color: #ffffff99; }
     .project-type { position: absolute; bottom: 12px; right: 12px; z-index: 2; padding: 4px 7px; font-size: 8px; letter-spacing: .08em; color: #e7e7e2; background: #171717a6; border: 1px solid #ffffff20; border-radius: 4px; }
     .card-body { padding: 24px 10px 20px; flex: 1; }
-    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; color: #96919f; font-size: 10px; }
-    .card-meta span:first-child { color: var(--accent); font-size: 9px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; color: #96919f; font-size: 11px; }
+    .card-meta span:first-child { color: var(--accent); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
     .card-meta span:last-child { white-space: nowrap; }
     .card-body h3 { font-size: 18px; font-weight: 500; line-height: 1.4; letter-spacing: -.035em; }
-    .card-body > p { margin-top: 10px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+    .card-body > p { margin-top: 10px; font-size: 13px; line-height: 1.8; color: var(--muted); }
     .card-bottom { padding: 0 10px; }
-    .catalog-trigger { width: 100%; min-height: 54px; padding: 15px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 11px; font-weight: 500; }
+    .catalog-trigger { width: 100%; min-height: 54px; padding: 15px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 12px; font-weight: 500; }
     .catalog-trigger::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
     .catalog-trigger .arrow { color: var(--accent); transition: transform .2s; }
     .catalog-trigger:focus-visible { outline: none; }
     .catalog-card:has(.catalog-trigger:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .portfolio-note { margin-top: 23px; display: flex; justify-content: center; align-items: center; gap: 8px; color: #7f7b8d; font-size: 10px; text-align: center; }
+    .portfolio-note { margin-top: 23px; display: flex; justify-content: center; align-items: center; gap: 8px; color: #8f8a9d; font-size: 12px; text-align: center; }
     .portfolio-note svg { width: 13px; height: 13px; flex-shrink: 0; }
     .site-footer { border-top: 1px solid var(--line); }
-    .footer-inner { min-height: 88px; padding-block: 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #8e899d; font-size: 10px; }
+    .footer-inner { min-height: 88px; padding-block: 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #8e899d; font-size: 12px; }
     .footer-inner strong { color: #c4bfce; font-weight: 500; }
     .footer-caption { display: flex; align-items: center; gap: 8px; }
     .footer-caption::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
@@ -147,7 +167,7 @@
     @media (max-width: 999px) {
       .intro { grid-template-columns: 1fr; gap: 24px; }
       .intro-copy { margin-left: 0; max-width: 480px; }
-      .intro-note { margin-top: 14px; }
+      .closing { grid-template-columns: 1fr; }
       h1 { font-size: clamp(38px, 6.4vw, 56px); }
     }
     @media (max-width: 639px) {
@@ -157,7 +177,7 @@
       .header-actions { gap: 0; }
       .nav-link { display: none; }
       .contact-link { min-height: 40px; font-size: 10px; gap: 9px; padding: 9px 11px; }
-      .intro { padding-top: 48px; padding-bottom: 36px; gap: 22px; }
+      .intro { padding-top: 44px; padding-bottom: 12px; gap: 22px; }
       .eyebrow { margin-bottom: 20px; font-size: 9px; }
       h1 { font-size: clamp(32px, 8.7vw, 50px); }
       .intro-copy p { font-size: 13px; max-width: 340px; }
@@ -194,6 +214,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .shelf { overflow-x: auto; scrollbar-width: none; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
@@ -207,7 +228,7 @@
     .page-button { min-height: 34px; padding: 7px 10px; }
     .page-indicator { min-width: 83px; text-align: center; }
     .pdf-actions { display: flex; align-items: center; gap: 12px; }
-    .zoom-label { font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .zoom-label { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
     .zoom-select { max-width: 138px; min-height: 34px; border: 1px solid #39363f; border-radius: 6px; background: #202027; color: #eee; padding: 7px 9px; font: 11px Inter, Arial, sans-serif; }
     .zoom-select:focus-visible { outline: 2px solid var(--reader-accent); outline-offset: 2px; }
     .pdf-download { display: inline-flex; min-height: 34px; align-items: center; gap: 7px; font-size: 11px; padding: 7px 11px; color: #eee; border: 1px solid #39363f; background: #24232c; border-radius: 6px; }
@@ -224,8 +245,8 @@
     .pdf-sheet { margin: 0 auto; width: min(100%, 600px); flex: none; background: white; box-shadow: 0 3px 18px #0005; }
     .pdf-page-image { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; object-fit: fill; }
     .reader-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 22px; }
-    .pdf-format { color: #9d97a6; font-size: 10px; white-space: nowrap; }
-    .reader-cta { width: auto; min-height: 36px; margin: 0; padding: 9px 14px; background: var(--reader-accent); border-color: transparent; color: #16121b; font-size: 10px; }
+    .pdf-format { color: #9d97a6; font-size: 11px; white-space: nowrap; }
+    .reader-cta { width: auto; min-height: 36px; margin: 0; padding: 9px 14px; background: var(--reader-accent); border-color: transparent; color: #16121b; font-size: 12px; }
     .reader-cta:hover { background: var(--reader-accent); filter: brightness(1.1); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     @media (max-width: 699px) {
@@ -242,7 +263,7 @@
       .pdf-thumbnails { display: none; }
       .reader-page { padding: 12px; }
       .reader-footer { padding: 12px; }
-      .reader-cta { width: 100%; justify-content: center; font-size: 10px; }
+      .reader-cta { width: 100%; justify-content: center; font-size: 12px; }
       .pdf-format { display: none; }
       .page-button .button-word { display: inline; }
     }
@@ -304,14 +325,17 @@
   <main id="inicio" class="container">
     <section class="intro" aria-labelledby="portfolio-title">
       <div>
-        <p class="eyebrow">Design editorial · Catálogos digitais</p>
-        <h1 id="portfolio-title">Escolha um modelo.<br><span>Explore cada detalhe.</span></h1>
+        <h1 id="portfolio-title">Escolha um modelo.<br><em>Explore cada detalhe.</em></h1>
       </div>
       <div class="intro-copy">
         <p>Diferentes marcas, novas possibilidades.<br>Explore os modelos e imagine o próximo catálogo da sua marca.</p>
-        <span class="intro-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg> Abra e folheie direto na tela</span>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogos">Ver os catálogos <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+          <a class="btn btn-ghost" data-contact href="https://wa.me/5516996394919" target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+        </div>
       </div>
     </section>
+    <div class="shelf" id="shelf" role="region" aria-label="Capas dos catálogos — clique para abrir"></div>
 
     <section id="catalogos" aria-labelledby="catalogos-title">
       <div class="section-bar">
@@ -323,6 +347,16 @@
       </div>
       <div class="catalog-grid" id="catalogGrid"></div>
       <p class="portfolio-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg> Projetos autorais e trabalhos para clientes. Cada catálogo pode ser criado com a identidade da sua marca.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">O próximo catálogo<br><em>pode ser o da sua marca.</em></h2>
+      <div>
+        <p>Escolha um modelo como ponto de partida. Eu crio o seu com a identidade, os produtos e os preços do seu negócio.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-contact href="https://wa.me/5516996394919" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+      </div>
     </section>
   </main>
 
